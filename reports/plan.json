@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-08",
- "source": "sheet",
+ "generated": "2026-11-15",
+ "source": "serpapi",
  "stops": [
   {
    "name": "Tokyo",
@@ -11,7 +11,7 @@
    "check_out": "2027-06-11",
    "nights": 4,
    "assumed": false,
-   "hotel_price": null
+   "hotel_price": 99.0
   },
   {
    "name": "Fukuoka",
@@ -22,7 +22,7 @@
    "check_out": "2027-06-13",
    "nights": 2,
    "assumed": false,
-   "hotel_price": null
+   "hotel_price": 100.0
   },
   {
    "name": "Kagoshima",
@@ -44,7 +44,7 @@
    "check_out": "2027-06-17",
    "nights": 3,
    "assumed": false,
-   "hotel_price": null
+   "hotel_price": 48.0
   },
   {
    "name": "Bangkok",
@@ -55,7 +55,7 @@
    "check_out": "2027-06-21",
    "nights": 4,
    "assumed": false,
-   "hotel_price": null
+   "hotel_price": 50.0
   },
   {
    "name": "Phuket",
@@ -66,7 +66,7 @@
    "check_out": "2027-06-27",
    "nights": 6,
    "assumed": false,
-   "hotel_price": null
+   "hotel_price": 42.0
   },
   {
    "name": "Bali",
@@ -77,7 +77,7 @@
    "check_out": "2027-07-02",
    "nights": 5,
    "assumed": false,
-   "hotel_price": null
+   "hotel_price": 25.0
   },
   {
    "name": "Hanoi",
@@ -88,7 +88,7 @@
    "check_out": "2027-07-12",
    "nights": 7,
    "assumed": false,
-   "hotel_price": null
+   "hotel_price": 63.0
   }
  ],
  "legs": [
@@ -133,12 +133,25 @@
    "booked": false,
    "flight_no": "GK 509",
    "sheet_price": 132.0,
-   "price": null,
-   "detail": "",
-   "link": "",
-   "verdict": "WATCH",
-   "reason": "No prices yet.",
-   "suggestions": []
+   "price": 99.0,
+   "detail": "Jetstar \u00b7 nonstop \u00b7 2h",
+   "link": "https://www.google.com/travel/flights?hl=en&gl=us&curr=CAD&tfs=CBwQAhonEgoyMDI3LTA2LTExagcIARIDSE5EagcIARIDTlJUcgcIARIDRlVLQAFIAXABmAEC&tfu=EgIIAQ",
+   "verdict": "WAIT",
+   "reason": "Early \u2014 the usual sweet spot opens in about 15 weeks.",
+   "suggestions": [
+    {
+     "text": "Fly Tokyo \u2192 Kagoshima instead",
+     "price": 59.0,
+     "saves": 40.0,
+     "kind": "nearby"
+    },
+    {
+     "text": "Fly Wed Jun 9 instead (-2 days)",
+     "price": 60.0,
+     "saves": 39.0,
+     "kind": "date"
+    }
+   ]
   },
   {
    "id": "KOJ-OKA",
@@ -157,12 +170,19 @@
    "booked": false,
    "flight_no": "",
    "sheet_price": null,
-   "price": null,
-   "detail": "",
-   "link": "",
-   "verdict": "WATCH",
-   "reason": "No prices yet.",
-   "suggestions": []
+   "price": 139.0,
+   "detail": "ANA \u00b7 1 stop \u00b7 7h",
+   "link": "https://www.google.com/travel/flights?hl=en&gl=us&curr=CAD&tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDS09KcgcIARIDT0tBQAFIAXABmAEC&tfu=EgIIAQ",
+   "verdict": "WAIT",
+   "reason": "Early \u2014 the usual sweet spot opens in about 15 weeks.",
+   "suggestions": [
+    {
+     "text": "Fly Fukuoka \u2192 Okinawa and skip the overland trip",
+     "price": 127.0,
+     "saves": 12.0,
+     "kind": "calendar"
+    }
+   ]
   },
   {
    "id": "OKA-BKK",
@@ -181,11 +201,11 @@
    "booked": false,
    "flight_no": "FD 241",
    "sheet_price": 214.0,
-   "price": null,
-   "detail": "",
-   "link": "",
-   "verdict": "WATCH",
-   "reason": "No prices yet.",
+   "price": 213.0,
+   "detail": "Thai AirAsia \u00b7 nonstop \u00b7 4h",
+   "link": "https://www.google.com/travel/flights?hl=en&gl=us&curr=CAD&tfs=CBwQAhonEgoyMDI3LTA2LTE3agcIARIDT0tBcgcIARIDQktLcgcIARIDRE1LQAFIAXABmAEC&tfu=EgIIAQ",
+   "verdict": "WAIT",
+   "reason": "Early \u2014 the usual sweet spot opens in about 16 weeks.",
    "suggestions": []
   },
   {
@@ -205,12 +225,19 @@
    "booked": false,
    "flight_no": "QZ 247",
    "sheet_price": 145.0,
-   "price": null,
-   "detail": "",
-   "link": "",
-   "verdict": "WATCH",
-   "reason": "No prices yet.",
-   "suggestions": []
+   "price": 132.0,
+   "detail": "Indonesia AirAsia \u00b7 nonstop \u00b7 4h",
+   "link": "https://www.google.com/travel/flights?hl=en&gl=us&curr=CAD&tfs=CBwQAhoeEgoyMDI3LTA2LTI3agcIARIDSEtUcgcIARIDRFBTQAFIAXABmAEC&tfu=EgIIAQ",
+   "verdict": "WAIT",
+   "reason": "Early \u2014 the usual sweet spot opens in about 17 weeks.",
+   "suggestions": [
+    {
+     "text": "Fly Bangkok \u2192 Bali and skip the overland trip",
+     "price": 248.0,
+     "saves": -116.0,
+     "kind": "calendar"
+    }
+   ]
   },
   {
    "id": "DPS-HAN",
@@ -229,11 +256,11 @@
    "booked": false,
    "flight_no": "VJ 928",
    "sheet_price": 139.0,
-   "price": null,
-   "detail": "",
-   "link": "",
-   "verdict": "WATCH",
-   "reason": "No prices yet.",
+   "price": 146.0,
+   "detail": "AirAsia \u00b7 1 stop \u00b7 14h",
+   "link": "https://www.google.com/travel/flights?hl=en&gl=us&curr=CAD&tfs=CBwQAhoeEgoyMDI3LTA3LTA1agcIARIDRFBTcgcIARIDSEFOQAFIAXABmAEC&tfu=EgIIAQ",
+   "verdict": "WAIT",
+   "reason": "Early \u2014 the usual sweet spot opens in about 18 weeks.",
    "suggestions": []
   }
  ],
@@ -289,10 +316,25 @@
  ],
  "alternatives": [
   {
+   "leg": "HND-FUK",
+   "route": "Tokyo \u2192 Kagoshima",
+   "price": 59.0,
+   "saves": 40.0,
+   "kind": "nearby",
+   "from_ll": [
+    35.68,
+    139.69
+   ],
+   "to_ll": [
+    31.6,
+    130.56
+   ]
+  },
+  {
    "leg": "KOJ-OKA",
    "route": "Fukuoka \u2192 Okinawa",
-   "price": null,
-   "saves": null,
+   "price": 127.0,
+   "saves": 12.0,
    "kind": "calendar",
    "from_ll": [
     33.59,
@@ -306,8 +348,8 @@
   {
    "leg": "HKT-DPS",
    "route": "Bangkok \u2192 Bali",
-   "price": null,
-   "saves": null,
+   "price": 248.0,
+   "saves": -116.0,
    "kind": "calendar",
    "from_ll": [
     13.76,
@@ -330,124 +372,7 @@
   },
   {
    "level": "fix",
-   "text": "Jakarta: needs a Leave date."
-  },
-  {
-   "level": "fix",
    "text": "Hanoi: 7 nights planned, but you want at most 5."
-  },
-  {
-   "level": "fix",
-   "text": "No leg from Bali to Jakarta yet \u2014 add one to the Legs tab."
-  },
-  {
-   "level": "fix",
-   "text": "No leg from Jakarta to Hanoi yet \u2014 add one to the Legs tab."
-  }
- ],
- "recommendations": [
-  {
-   "kind": "Dates",
-   "title": "Phuket: 6 nights is over your max of 5",
-   "detail": "Take the flight Okinawa \u2192 Bangkok on Fri Jun 18 (not Jun 17); take the bus Bangkok \u2192 Phuket on Tue Jun 22 (not Jun 21). Then: Okinawa 4, Bangkok 4, Phuket 5 nights \u2014 all inside your ranges.",
-   "places": [
-    "Okinawa",
-    "Bangkok",
-    "Phuket"
-   ],
-   "legs": [
-    "Okinawa \u2192 Bangkok",
-    "Bangkok \u2192 Phuket"
-   ]
-  },
-  {
-   "kind": "Dates",
-   "title": "Hanoi: 7 nights, your range is 3\u20135",
-   "detail": "No neighbouring stop has room for 2 more nights. You meet someone there (Meet Soph Jul 5\u201310), so the simplest fix is to change the range or add a 2-night stop nearby.",
-   "places": [
-    "Hanoi"
-   ],
-   "legs": []
-  },
-  {
-   "kind": "Fix",
-   "title": "Bangkok \u2192 Phuket bus has no date",
-   "detail": "Places has you moving on Mon Jun 21. Put Jun 21 in the leg's Date column.",
-   "places": [
-    "Bangkok",
-    "Phuket"
-   ],
-   "legs": [
-    "Bangkok \u2192 Phuket"
-   ]
-  },
-  {
-   "kind": "Fix",
-   "title": "\u201cMisc. Nearby Places\u201d isn't a place the map knows",
-   "detail": "Name the town or island (for example Ubud, Nusa Penida or the Gili Islands) so it shows up on the map and its travel can be checked.",
-   "places": [
-    "Misc. Nearby Places"
-   ],
-   "legs": []
-  },
-  {
-   "kind": "Fix",
-   "title": "Jakarta has no legs in or out",
-   "detail": "If you're skipping it, delete the row in Places so the nights add up; otherwise add legs.",
-   "places": [
-    "Jakarta"
-   ],
-   "legs": []
-  },
-  {
-   "kind": "Option",
-   "title": "Pick how to get from Fukuoka to Kagoshima: train or rental car",
-   "detail": "Both are in the Legs tab as options. Mark the one you choose as Planned and delete the other.",
-   "places": [
-    "Fukuoka",
-    "Kagoshima"
-   ],
-   "legs": [
-    "Fukuoka \u2192 Kagoshima"
-   ]
-  },
-  {
-   "kind": "Option",
-   "title": "Bangkok \u2192 Phuket is about 16 hrs by bus",
-   "detail": "That's roughly 901 km. An overnight service saves a day of the trip; a short flight is the other option.",
-   "places": [
-    "Bangkok",
-    "Phuket"
-   ],
-   "legs": [
-    "Bangkok \u2192 Phuket"
-   ]
-  },
-  {
-   "kind": "Price",
-   "title": "1 flight without a price yet",
-   "detail": "The first weekly price check fills these in (needs the SerpApi key on GitHub).",
-   "places": [],
-   "legs": [
-    "Kagoshima \u2192 Okinawa"
-   ]
-  },
-  {
-   "kind": "Info",
-   "title": "Your maximum nights add up to exactly 35",
-   "detail": "Every stop at its maximum fills the trip, so there's no spare night: adding a stop means shortening another.",
-   "places": [
-    "Tokyo",
-    "Fukuoka",
-    "Kagoshima",
-    "Okinawa",
-    "Bangkok",
-    "Phuket",
-    "Bali",
-    "Misc. Nearby Places",
-    "Hanoi"
-   ],
-   "legs": []
   }
  ],
  "reels": [
@@ -772,6 +697,22 @@
    "approx": false
   },
   {
+   "place": "Osaka",
+   "country": "Japan",
+   "lat": 34.6937569,
+   "lon": 135.5014539,
+   "rating": 10,
+   "sender": "Elliot",
+   "link": "https://www.instagram.com/reel/DfciiVnpudG/",
+   "fits": "Doesn't fit the route \u2014 ~396 km from Tokyo",
+   "colour": "Red",
+   "photo": "data:image/jpeg;base64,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",
+   "about": "A night out at a Beatles cover band bar in Japan, with live guitar and a lively crowd.",
+   "spot": 1,
+   "spots": 1,
+   "approx": false
+  },
+  {
    "place": "Kikuchi Gorge (Kikuchi",
    "country": "Japan",
    "lat": 32.9798234,
@@ -788,5 +729,149 @@
    "approx": false
   }
  ],
- "daytrip_km": 115.38461538461539
+ "daytrip_km": 115.38461538461539,
+ "recommendations": [
+  {
+   "kind": "Dates",
+   "title": "Phuket: 6 nights is over your max of 5",
+   "detail": "Take the flight Okinawa \u2192 Bangkok on Fri Jun 18 (not Jun 17); take the bus Bangkok \u2192 Phuket on Tue Jun 22 (not Jun 21). Then: Okinawa 4, Bangkok 4, Phuket 5 nights \u2014 all inside your ranges.",
+   "places": [
+    "Okinawa",
+    "Bangkok",
+    "Phuket"
+   ],
+   "legs": [
+    "Okinawa \u2192 Bangkok",
+    "Bangkok \u2192 Phuket"
+   ]
+  },
+  {
+   "kind": "Dates",
+   "title": "Hanoi: 7 nights, your range is 3\u20135",
+   "detail": "No neighbouring stop has room for 2 more nights. You meet someone there (Meet Soph Jul 5\u201310), so the simplest fix is to change the range or add a 2-night stop nearby.",
+   "places": [
+    "Hanoi"
+   ],
+   "legs": []
+  },
+  {
+   "kind": "Fix",
+   "title": "Bangkok \u2192 Phuket bus has no date",
+   "detail": "Places has you moving on Mon Jun 21. Put Jun 21 in the leg's Date column.",
+   "places": [
+    "Bangkok",
+    "Phuket"
+   ],
+   "legs": [
+    "Bangkok \u2192 Phuket"
+   ]
+  },
+  {
+   "kind": "Fix",
+   "title": "\u201cMisc. Nearby Places\u201d isn't a place the map knows",
+   "detail": "Name the town or island (for example Ubud, Nusa Penida or the Gili Islands) so it shows up on the map and its travel can be checked.",
+   "places": [
+    "Misc. Nearby Places"
+   ],
+   "legs": []
+  },
+  {
+   "kind": "Option",
+   "title": "Pick how to get from Fukuoka to Kagoshima: train or rental car",
+   "detail": "Both are in the Legs tab as options. Mark the one you choose as Planned and delete the other.",
+   "places": [
+    "Fukuoka",
+    "Kagoshima"
+   ],
+   "legs": [
+    "Fukuoka \u2192 Kagoshima"
+   ]
+  },
+  {
+   "kind": "Option",
+   "title": "Bangkok \u2192 Phuket is about 16 hrs by bus",
+   "detail": "That's roughly 901 km. An overnight service saves a day of the trip; a short flight is the other option.",
+   "places": [
+    "Bangkok",
+    "Phuket"
+   ],
+   "legs": [
+    "Bangkok \u2192 Phuket"
+   ]
+  },
+  {
+   "kind": "Price",
+   "title": "1 flight without a price yet",
+   "detail": "The first weekly price check fills these in (needs the SerpApi key on GitHub).",
+   "places": [],
+   "legs": [
+    "Kagoshima \u2192 Okinawa"
+   ]
+  },
+  {
+   "kind": "Info",
+   "title": "Your maximum nights add up to exactly 35",
+   "detail": "Every stop at its maximum fills the trip, so there's no spare night: adding a stop means shortening another.",
+   "places": [
+    "Tokyo",
+    "Fukuoka",
+    "Kagoshima",
+    "Okinawa",
+    "Bangkok",
+    "Phuket",
+    "Bali",
+    "Misc. Nearby Places",
+    "Hanoi"
+   ],
+   "legs": []
+  },
+  {
+   "kind": "Idea",
+   "title": "Yurigahama (Yoron Island: an overnight trip from Okinawa",
+   "detail": "Rated 10/10 by Elliot. About 2.6 hrs each way, too far for a day trip. Spend one of your 3 nights in Okinawa there instead.",
+   "places": [
+    "Okinawa",
+    "Yurigahama (Yoron Island"
+   ],
+   "legs": []
+  },
+  {
+   "kind": "Idea",
+   "title": "Oganeku Beach (Yoron Island, Kagoshima): an overnight trip from Okinawa",
+   "detail": "Rated 10/10 by Elliot. About 2.6 hrs each way, too far for a day trip. Spend one of your 3 nights in Okinawa there instead.",
+   "places": [
+    "Okinawa",
+    "Oganeku Beach (Yoron Island, Kagoshima)"
+   ],
+   "legs": []
+  },
+  {
+   "kind": "Idea",
+   "title": "Yoron Island (Kagoshima): an overnight trip from Okinawa",
+   "detail": "Rated 10/10 by Elliot. About 2.6 hrs each way, too far for a day trip. Spend one of your 3 nights in Okinawa there instead.",
+   "places": [
+    "Okinawa",
+    "Yoron Island (Kagoshima)"
+   ],
+   "legs": []
+  },
+  {
+   "kind": "Idea",
+   "title": "Osaka doesn't fit the current route",
+   "detail": "Rated 10/10 by Elliot. About 396 km from the nearest stop (Tokyo). It would need its own legs \u2014 worth it if it beats one of your Maybe stops.",
+   "places": [
+    "Osaka"
+   ],
+   "legs": []
+  },
+  {
+   "kind": "Idea",
+   "title": "Teshima (Kagawa) doesn't fit the current route",
+   "detail": "Rated 7/10 by Elliot. About 354 km from the nearest stop (Fukuoka). It would need its own legs \u2014 worth it if it beats one of your Maybe stops.",
+   "places": [
+    "Teshima (Kagawa)"
+   ],
+   "legs": []
+  }
+ ]
 }
