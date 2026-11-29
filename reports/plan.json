@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-22",
+ "generated": "2026-11-29",
  "source": "serpapi",
  "stops": [
   {
@@ -11,7 +11,7 @@
    "check_out": "2027-06-11",
    "nights": 4,
    "assumed": false,
-   "hotel_price": 100.0
+   "hotel_price": 108.0
   },
   {
    "name": "Fukuoka",
@@ -22,7 +22,7 @@
    "check_out": "2027-06-13",
    "nights": 2,
    "assumed": false,
-   "hotel_price": 99.0
+   "hotel_price": 98.0
   },
   {
    "name": "Kagoshima",
@@ -44,7 +44,7 @@
    "check_out": "2027-06-17",
    "nights": 3,
    "assumed": false,
-   "hotel_price": 79.0
+   "hotel_price": 78.0
   },
   {
    "name": "Bangkok",
@@ -55,7 +55,7 @@
    "check_out": "2027-06-21",
    "nights": 4,
    "assumed": false,
-   "hotel_price": 56.0
+   "hotel_price": 50.0
   },
   {
    "name": "Phuket",
@@ -66,7 +66,7 @@
    "check_out": "2027-06-27",
    "nights": 6,
    "assumed": false,
-   "hotel_price": 37.0
+   "hotel_price": 35.0
   },
   {
    "name": "Bali",
@@ -77,7 +77,7 @@
    "check_out": "2027-07-02",
    "nights": 5,
    "assumed": false,
-   "hotel_price": 26.0
+   "hotel_price": 25.0
   },
   {
    "name": "Hanoi",
@@ -88,7 +88,7 @@
    "check_out": "2027-07-12",
    "nights": 7,
    "assumed": false,
-   "hotel_price": 60.0
+   "hotel_price": 62.0
   }
  ],
  "legs": [
@@ -132,17 +132,17 @@
    "option": "A",
    "booked": false,
    "flight_no": "GK 521",
-   "sheet_price": 99.0,
-   "price": 101.0,
+   "sheet_price": 101.0,
+   "price": 99.0,
    "detail": "Jetstar \u00b7 nonstop \u00b7 2h",
    "link": "https://www.google.com/travel/flights?hl=en&gl=us&curr=CAD&tfs=CBwQAhonEgoyMDI3LTA2LTExagcIARIDSE5EagcIARIDTlJUcgcIARIDRlVLQAFIAXABmAEC&tfu=EgIIAQ",
    "verdict": "WAIT",
-   "reason": "Early \u2014 the usual sweet spot opens in about 14 weeks.",
+   "reason": "Early \u2014 the usual sweet spot opens in about 13 weeks.",
    "suggestions": [
     {
      "text": "Fly Wed Jun 9 instead (-2 days)",
-     "price": 61.0,
-     "saves": 40.0,
+     "price": 60.0,
+     "saves": 39.0,
      "kind": "date"
     }
    ]
@@ -163,16 +163,16 @@
    "option": "A",
    "booked": false,
    "flight_no": "NH 1674 & NH 1273",
-   "sheet_price": 139.0,
-   "price": 141.0,
+   "sheet_price": 141.0,
+   "price": 139.0,
    "detail": "ANA \u00b7 1 stop \u00b7 7h",
    "link": "https://www.google.com/travel/flights?hl=en&gl=us&curr=CAD&tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDS09KcgcIARIDT0tBQAFIAXABmAEC&tfu=EgIIAQ",
    "verdict": "WAIT",
-   "reason": "Early \u2014 the usual sweet spot opens in about 14 weeks.",
+   "reason": "Early \u2014 the usual sweet spot opens in about 13 weeks.",
    "suggestions": [
     {
      "text": "Fly Fukuoka \u2192 Okinawa and skip the overland trip",
-     "price": 129.0,
+     "price": 127.0,
      "saves": 12.0,
      "kind": "calendar"
     }
@@ -194,12 +194,12 @@
    "option": "A",
    "booked": false,
    "flight_no": "FD 241",
-   "sheet_price": 213.0,
-   "price": 216.0,
+   "sheet_price": 216.0,
+   "price": 214.0,
    "detail": "Thai AirAsia \u00b7 nonstop \u00b7 4h",
    "link": "https://www.google.com/travel/flights?hl=en&gl=us&curr=CAD&tfs=CBwQAhonEgoyMDI3LTA2LTE3agcIARIDT0tBcgcIARIDQktLcgcIARIDRE1LQAFIAXABmAEC&tfu=EgIIAQ",
    "verdict": "WAIT",
-   "reason": "Early \u2014 the usual sweet spot opens in about 15 weeks.",
+   "reason": "Early \u2014 the usual sweet spot opens in about 14 weeks.",
    "suggestions": []
   },
   {
@@ -223,12 +223,12 @@
    "detail": "Indonesia AirAsia \u00b7 nonstop \u00b7 4h",
    "link": "https://www.google.com/travel/flights?hl=en&gl=us&curr=CAD&tfs=CBwQAhoeEgoyMDI3LTA2LTI3agcIARIDSEtUcgcIARIDRFBTQAFIAXABmAEC&tfu=EgIIAQ",
    "verdict": "WAIT",
-   "reason": "Early \u2014 the usual sweet spot opens in about 16 weeks.",
+   "reason": "Early \u2014 the usual sweet spot opens in about 15 weeks.",
    "suggestions": [
     {
      "text": "Fly Bangkok \u2192 Bali and skip the overland trip",
-     "price": 249.0,
-     "saves": -117.0,
+     "price": 281.0,
+     "saves": -149.0,
      "kind": "calendar"
     }
    ]
@@ -250,12 +250,25 @@
    "booked": false,
    "flight_no": "AK 379 & AK 516",
    "sheet_price": 146.0,
-   "price": 146.0,
-   "detail": "AirAsia \u00b7 1 stop \u00b7 14h",
+   "price": 187.0,
+   "detail": "Vietjet \u00b7 nonstop \u00b7 5h",
    "link": "https://www.google.com/travel/flights?hl=en&gl=us&curr=CAD&tfs=CBwQAhoeEgoyMDI3LTA3LTA1agcIARIDRFBTcgcIARIDSEFOQAFIAXABmAEC&tfu=EgIIAQ",
    "verdict": "WAIT",
-   "reason": "Early \u2014 the usual sweet spot opens in about 17 weeks.",
-   "suggestions": []
+   "reason": "Early \u2014 the usual sweet spot opens in about 16 weeks.",
+   "suggestions": [
+    {
+     "text": "Fly Bali \u2192 Da Nang instead",
+     "price": 136.0,
+     "saves": 51.0,
+     "kind": "nearby"
+    },
+    {
+     "text": "Fly Wed Jul 7 instead (+2 days)",
+     "price": 154.0,
+     "saves": 33.0,
+     "kind": "date"
+    }
+   ]
   }
  ],
  "ground": [
@@ -312,7 +325,7 @@
   {
    "leg": "KOJ-OKA",
    "route": "Fukuoka \u2192 Okinawa",
-   "price": 129.0,
+   "price": 127.0,
    "saves": 12.0,
    "kind": "calendar",
    "from_ll": [
@@ -327,8 +340,8 @@
   {
    "leg": "HKT-DPS",
    "route": "Bangkok \u2192 Bali",
-   "price": 249.0,
-   "saves": -117.0,
+   "price": 281.0,
+   "saves": -149.0,
    "kind": "calendar",
    "from_ll": [
     13.76,
@@ -337,6 +350,21 @@
    "to_ll": [
     -8.65,
     115.22
+   ]
+  },
+  {
+   "leg": "DPS-HAN",
+   "route": "Bali \u2192 Da Nang",
+   "price": 136.0,
+   "saves": 51.0,
+   "kind": "nearby",
+   "from_ll": [
+    -8.65,
+    115.22
+   ],
+   "to_ll": [
+    16.05,
+    108.2
    ]
   }
  ],
