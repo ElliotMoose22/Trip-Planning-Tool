@@ -1,4 +1,4 @@
-# Elliot · Asia 2027 — weekly report 2026-12-14
+# Elliot · Asia 2027 — weekly report 2026-12-20
 
 ## Recommendations
 - **Dates** · Phuket: 6 nights is over your max of 5 — Take the flight Okinawa → Bangkok on Fri Jun 18 (not Jun 17); take the bus Bangkok → Phuket on Tue Jun 22 (not Jun 21). Then: Okinawa 4, Bangkok 4, Phuket 5 nights — all inside your ranges.
@@ -18,11 +18,11 @@
 | | Flight | Date | Now | Sheet | Best swap |
 |---|---|---|---|---|---|
 | **BOOKED** | Toronto → Tokyo | Jun 6 | – | $630 |  |
-| **WAIT** | Tokyo → Fukuoka | Jun 11 | $112 | $98 | Fly Wed Jun 9 instead (-2 days): $60 |
-| **WAIT** | Kagoshima → Okinawa | Jun 14 | $139 | $138 | Fly Fukuoka → Okinawa and skip the overland trip: $127 |
-| **WAIT** | Okinawa → Bangkok | Jun 17 | $293 | $291 | Fly Tue Jun 15 instead (-2 days): $213 |
-| **WAIT** | Phuket → Bali | Jun 27 | $133 | $131 |  |
-| **WAIT** | Bali → Hanoi | Jul 5 | $207 | $179 | Fly Bali → Da Nang instead: $137 |
+| **WAIT** | Tokyo → Fukuoka | Jun 11 | $112 | $112 | Fly Thu Jun 10 instead (-1 day): $56 |
+| **WAIT** | Kagoshima → Okinawa | Jun 14 | $139 | $139 | Fly Fukuoka → Okinawa and skip the overland trip: $127 |
+| **WAIT** | Okinawa → Bangkok | Jun 17 | $274 | $293 | Fly Tue Jun 15 instead (-2 days): $214 |
+| **WAIT** | Phuket → Bali | Jun 27 | $132 | $133 |  |
+| **WAIT** | Bali → Hanoi | Jul 5 | $177 | $207 | Fly Bali → Da Nang instead: $137 |
 
 ## On the ground (estimated)
 - by Jun 13: Fukuoka → Kagoshima · Train · ~288 km · ~3 hrs
@@ -32,10 +32,10 @@
 ## Stays (per night)
 | | Where | Dates | Now | Budget |
 |---|---|---|---|---|
-| **WAIT** | Tokyo | Jun 7–Jun 11 | $93 | $250 |
-| **WAIT** | Fukuoka | Jun 11–Jun 13 | $99 | $250 |
-| **BUY** | Okinawa | Jun 14–Jun 17 | $47 | $250 |
-| **WAIT** | Bangkok | Jun 17–Jun 21 | $48 | $150 |
-| **WAIT** | Phuket | Jun 21–Jun 27 | $36 | $150 |
+| **WAIT** | Tokyo | Jun 7–Jun 11 | $96 | $250 |
+| **WAIT** | Fukuoka | Jun 11–Jun 13 | $133 | $250 |
+| **WAIT** | Okinawa | Jun 14–Jun 17 | $71 | $250 |
+| **WAIT** | Bangkok | Jun 17–Jun 21 | $50 | $150 |
+| **WAIT** | Phuket | Jun 21–Jun 27 | $35 | $150 |
 | **WAIT** | Bali | Jun 27–Jul 2 | $28 | $180 |
-| **BUY** | Hanoi | Jul 5–Jul 12 | $33 | $120 |
+| **WAIT** | Hanoi | Jul 5–Jul 12 | $63 | $120 |
