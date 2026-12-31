@@ -33,74 +33,30 @@ guess, marked *assumed*, and listed so you can fix it in the sheet.
 
 **Also:** a 3D globe of the route ([live map](https://elliotmoose22.github.io/Trip-Planning-Tool/)) and an Instagram reels inbox (below).
 
-## Where we left off (Nov 8, 2026) — start here next session
+## Status (Dec 30, 2026)
 
-### ▶ Next session: do these two
-**1. Turn on the weekly price tracker + a Sunday summary to your phone / inbox**
-- Add the `SERPAPI_KEY` secret (free account at [serpapi.com](https://serpapi.com); ~45 searches per weekly run).
-- Run **Actions → Weekly price report → Run workflow** once and check Legs gets real Price / Length / Flight no.
-  and BUY / WATCH / WAIT notes, and the map shows them.
-- Build the Sunday summary: a short "what changed this week" message (biggest drops, anything to BUY now, new
-  recommendations) sent to your phone and/or email. Decide: email (GitHub Actions + Gmail app password) or push
-  notification (e.g. ntfy app, no account needed).
-
-**2. Auto-reply from the trip Instagram account**
-- When a reel arrives, reply in the DM: *"Got it ✓ Kamakura, 8/10"*; after the nightly run, *"Kamakura → day trip from
-  Tokyo 🟢"*, or *"Couldn't tell where this is: reply `8 Place (Town)`"*.
-- Needs the Instagram access token you saved from Meta, stored in Apps Script **Script properties** as `IG_TOKEN`
-  (never in the repo), and the Send API call added to `instagram/Code.gs` (replies within Instagram's 24-hour window).
-
-After that, the next big step is **day-by-day plans from the reels** (group each city's reels by neighbourhood and
-rating into days, shown as daily routes on the 3D map), then **where to stay** based on where the reels cluster.
-
-### What's built
 | Piece | Where | State |
 |---|---|---|
-| Sheet as the plan | SUMMER TRIP sheet: **Places**, **Legs**, **Recommendations**, **Reels**, **Ideas** tabs | ✅ Colour-coded by country. Your notes go in "Notes (yours)"; the tool writes only in "Trip tool says (weekly)". |
-| Weekly price check + recommendations | `weekly-report.yml`, Sundays ~8am | ⚠️ Built, not run with real prices yet (needs `SERPAPI_KEY`): next session |
-| Instagram reels inbox | trip account → Meta app (dev mode, Unified login) → Apps Script in the sheet (`instagram/Code.gs`) → Reels tab | ✅ Working; one row per reel, senders tagged by `elliot` / `cat` |
-| Nightly reel placement | `daily-reels.yml`, midnight Toronto | ✅ Watches each reel (frames or cover), Claude reads caption + frames, places every spot (town as fallback), writes the sheet, refreshes the map |
-| Shared map (for us and Cat) | [GitHub Pages map](https://elliotmoose22.github.io/Trip-Planning-Tool/) | ✅ Globe → cloud transition → 3D street map with buildings; reel pins, bubbles, day-trip rings, reel cards. Flat street map if 3D can't draw. |
-| Live dashboard | [claude.ai dashboard](https://claude.ai/artifact/E3RwsDk8yCQNBTz4Pdi53U) | ✅ Reads the sheet live; globe only (claude.ai can't load street maps) |
+| Sheet as the plan | SUMMER TRIP sheet: **Places**, **Legs**, **Recommendations**, **Reels**, **Ideas** tabs | Working. Your notes go in "Notes (yours)"; the tool writes only in "Trip tool says (weekly)". |
+| Weekly price check | `weekly-report.yml`, Sundays ~8am Toronto | Working with real prices |
+| Reels inbox | trip Instagram account → Apps Script in the sheet (`instagram/Code.gs`) → Reels tab | Working, one row per reel |
+| Nightly reel placement | `daily-reels.yml`, after midnight Toronto (GitHub often starts it hours late) | Working |
+| Shared map | [GitHub Pages map](https://elliotmoose22.github.io/Trip-Planning-Tool/) | Globe, 3D street map, trip timeline, reels, to-do list |
+| Live dashboard | [claude.ai dashboard](https://claude.ai/artifact/E3RwsDk8yCQNBTz4Pdi53U) | Reads the sheet live; globe only |
 
-### Secrets on GitHub
-`TRIP_SHEET_URL` ✅ · `GOOGLE_SERVICE_ACCOUNT_JSON` ✅ · `CLAUDE_CODE_OAUTH_TOKEN` ✅ (regenerated, one line) · `SERPAPI_KEY` ⏳ next session
+**Next ideas:** a Sunday "what changed" message to your phone or inbox · auto-reply from the trip Instagram account
+(needs the saved token as an Apps Script property called `IG_TOKEN`, never in the repo) · day-by-day plans from the
+reels · where to stay, based on where the reels cluster.
 
-### Small loose ends
-- Elliot: send `elliot` to the trip account once more (recent reels came in as "Unknown (2929…)"; this relabels them).
-- Check the first real nightly run (Nov 9, midnight): the two newest reels and the Kagoshima river spots should be placed.
-
-### Caveats
-- **Instagram:** reels must be sent 1:1 to the trip account. Group chats aren't delivered by Instagram's API. The Meta app
-  must stay in **Development mode**, and only Instagram Testers (trip account, Elliot, Cat) are delivered. A new sender
-  = add them as a tester. New DMs from non-followers can sit in **Requests**; accept them.
-- **Watching reels** needs Instagram to hand the video to GitHub's servers, which it often blocks; then only the
-  cover image is used, and if that's blocked too, a Wikipedia photo. Carousel posts give at most their first image.
-  Audio isn't listened to.
-- **One row per reel:** the same reel sent twice (even with a different link ending) is kept once; extra rows
-  for a reel are folded into its Other spots on the next run.
-- **Caption reading** sees the caption and up to 4 frames, not the whole video. When a caption doesn't name the place, send
-  `8 Place, Place` instead of `8`. It uses your Claude Pro usage (small). It's not tested in GitHub Actions yet.
-- **Photos** (Wikipedia) and **geocoding** (OpenStreetMap) only run on GitHub. They're untested until the secrets are in; pins show a
-  "photo arrives" placeholder meanwhile.
-- **Day trip = 2.5 hrs each way** (~115 km straight line), a rough estimate. It ignores ferries and mountains. Change it with
-  `reels: daytrip_hours` in `trip.yaml`.
-- The Instagram access token saved from Meta isn't used yet. It's only needed if we add auto-replies. Never put it in the repo.
-- GitHub warns that Node 20 actions are deprecated. That's harmless for now; bump `actions/checkout` / `setup-python` when it starts failing.
-
-### Open trip decisions (from the latest recommendations)
-- Phuket is 6 nights (max 5): move Okinawa → Bangkok to Jun 18 and the Bangkok → Phuket bus to Jun 22?
-- Hanoi is 7 nights (max 5, meeting Soph Jul 5–10): widen the range or add a nearby stop.
-- The Bangkok → Phuket bus needs a date (~16 hrs: night bus, flight, or a night in Hua Hin on the way).
-- Fukuoka → Kagoshima: train or rental car (Kumamoto Castle reel is on the way).
-- "Misc. Nearby Places" in Indonesia needs a real town or island name.
-- Kagoshima → Okinawa flight has no price yet.
-
-### Ideas for next time
-- Auto-reply from the trip account ("Got it ✓ Hua Hin, 8/10").
-- Photos taken from the reel itself instead of Wikipedia.
-- Hotel price tracking per stop on the map.
-- Planning Elliot's solo leg after July 12.
+### Good to know
+- **"Publish route map" emails.** GitHub sometimes can't find the upload it was just given, or has a short Pages outage.
+  Publishing now tries three times, and only runs when the map data changed. If you still get an email, all
+  three tries failed: check [githubstatus.com](https://www.githubstatus.com), then re-run it from the Actions tab.
+- **Reels must be sent 1:1** to the trip account; Instagram's API doesn't deliver group chats. The Meta app stays in
+  **Development mode**, and every sender must be an Instagram Tester. New senders can land in **Requests**: accept them.
+- **A reel that can't be placed is tried once.** Its Status says so. Type (or correct) its Place and it's tried again that night.
+- **Claude sees the caption and up to 4 frames**, not the whole video or the audio. Instagram sometimes blocks the video; then only the cover is used.
+- **Day trip = 2.5 hrs each way** (~115 km straight line), a rough estimate that ignores ferries and mountains.
 
 ## Setup (GitHub secrets)
 
@@ -146,13 +102,10 @@ sheet (`instagram/Code.gs`) adds each reel to the **Reels** tab. Every night at 
 4. lists it under its country and stop in the **Ideas** tab, and adds an *Idea* recommendation when a
    yellow reel deserves a night in between (e.g. Hua Hin between Bangkok and Phuket).
 
-The maps show each reel as a small diamond pin with the day-trip rings around your stops; click one for
-the name, About line, photo, rating and who sent it. Crowded reels (Tokyo) become a count bubble. On the
-shared map, clicking a city, a reel or a bubble — or zooming in far enough — opens a **3D street map**
-(MapLibre + OpenFreeMap's dark style: buildings in 3D, streets, water, parks, tilted like Google Earth; drag
-with right-click / two fingers to rotate, **2D/3D** button to flatten) with each reel at its exact spot,
-restaurants included. If the 3D map can't load (old browser, no WebGL) a flat dark street map is used instead. The claude.ai
-dashboard can't load map tiles, so it stays at globe level. Setup: [instagram/SETUP.md](instagram/SETUP.md).
+On the shared map, the **Reels** tab shows every reel as a photo, best rated first; filter by day trip / needs a night / off the
+route, and click one to fly to its spot. Crowded reels become a count bubble. City level is a **3D street map** (MapLibre +
+OpenFreeMap; right-drag or two fingers to rotate, **2D/3D** to flatten), with a flat street map as the fallback.
+The claude.ai dashboard stays at globe level. Setup: [instagram/SETUP.md](instagram/SETUP.md).
 Change the day-trip limit with `reels: daytrip_hours` in `trip.yaml`.
 
 ## How the sheet is read
@@ -180,6 +133,8 @@ python -m triptool plan     # how the sheet was read + the checks, no searches
 python -m triptool demo     # full report with fake prices → reports/demo/latest.html
 python -m triptool run      # real thing (needs SERPAPI_KEY)
 python -m pytest -q
+
+python -m triptool.site _site && python -m http.server -d _site     # the shared map at http://localhost:8000
 ```
 
 ## Layout
@@ -194,6 +149,9 @@ triptool/signals.py     BUY / WATCH / WAIT rules
 triptool/report.py      HTML / Markdown report + plan.json
 triptool/writeback.py   write prices + notes into your table in the sheet
 triptool/reels.py       reels → place, map colour, photo, Ideas tab
+triptool/site.py        builds the shared map (photos become small files that load when shown)
+site/                   the shared map: js/data.js (plan → timeline), globe.js, city.js, panel.js
+.github/save.sh         commit new data and republish, only if something changed
 instagram/              Apps Script inbox + setup steps
 
 
