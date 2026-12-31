@@ -48,7 +48,7 @@ export function createCity(D, S, act, globe) {
   const tile = (z, x, y) => {
     const n = 2 ** z, xx = ((x % n) + n) % n, key = `${z}/${xx}/${y}`; let im = tiles.get(key);
     if (!im) { im = new Image(); im.onload = redraw; im.onerror = () => { im.bad = true; };
-      im.src = `https://${'abcd'[(xx + y) % 4]}.basemaps.cartocdn.com/dark_all/${key}${dpr > 1 ? '@2x' : ''}.png`;
+      im.src = `https://tile.openstreetmap.org/${key}.png`;
       tiles.set(key, im); if (tiles.size > 400) tiles.delete(tiles.keys().next().value); }
     return im;
   };
@@ -63,13 +63,20 @@ export function createCity(D, S, act, globe) {
   function size() {
     F.w = box.clientWidth; F.h = box.clientHeight; cv.width = F.w * dpr; cv.height = F.h * dpr; cv.style.width = F.w + 'px'; cv.style.height = F.h + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
+  function streets() {
+    const { w, h, t } = F, z = Math.max(0, Math.min(19, Math.round(zoomOf(t.k)))), ts = t.k / 2 ** z, ox = t.x - t.k / 2, oy = t.y - t.k / 2;
+    cx.fillStyle = '#e6e6e6'; cx.fillRect(0, 0, w, h);
+    for (let y = Math.max(0, Math.floor(-oy / ts)); y <= Math.min(2 ** z - 1, Math.floor((h - oy) / ts)); y++)
+      for (let x = Math.floor(-ox / ts); x <= Math.floor((w - ox) / ts); x++) { const im = tile(z, x, y); if (im.complete && !im.bad && im.naturalWidth) cx.drawImage(im, ox + x * ts, oy + y * ts, ts + 0.5, ts + 0.5); }
+    // OpenStreetMap's tiles are light: drop the colour, invert, then tint to the night-sea palette
+    for (const [mode, colour] of [['saturation', '#808080'], ['difference', '#ffffff'], ['multiply', '#7fa9bb'], ['screen', '#0b2230']]) { cx.globalCompositeOperation = mode; cx.fillStyle = colour; cx.fillRect(0, 0, w, h); }
+    cx.globalCompositeOperation = 'source-over';
+  }
   function paint() {
     if (!F.open || M.active()) return;
     const { w, h, t } = F, at = proj(), path = d3.geoPath(at, cx);
     cx.fillStyle = '#0b111c'; cx.fillRect(0, 0, w, h);
-    const z = Math.max(0, Math.min(19, Math.round(zoomOf(t.k)))), ts = t.k / 2 ** z, ox = t.x - t.k / 2, oy = t.y - t.k / 2;
-    for (let y = Math.max(0, Math.floor(-oy / ts)); y <= Math.min(2 ** z - 1, Math.floor((h - oy) / ts)); y++)
-      for (let x = Math.floor(-ox / ts); x <= Math.floor((w - ox) / ts); x++) { const im = tile(z, x, y); if (im.complete && !im.bad && im.naturalWidth) cx.drawImage(im, ox + x * ts, oy + y * ts, ts + 0.5, ts + 0.5); }
+    if (M.failed()) streets();                                    // while 3D is still loading, just the pins
     cx.setLineDash([5, 5]); cx.lineWidth = 1.5; cx.strokeStyle = 'rgba(238,245,246,.45)';
     for (const r of rings) { cx.beginPath(); path(r); cx.stroke(); }
     for (const l of D.legs) { cx.beginPath(); path({ type: 'LineString', coordinates: [[l.a[1], l.a[0]], [l.b[1], l.b[0]]] }); cx.setLineDash(l.kind === 'ground' ? [2, 5] : []); cx.lineWidth = 2; cx.strokeStyle = l.booked ? LINE.booked : LINE[l.kind]; cx.stroke(); }
@@ -162,7 +169,7 @@ export function createCity(D, S, act, globe) {
     const refresh = () => { if (ready) { map.getSource('reels').setData(reelsFC()); tally(); } };
     tilt.onclick = () => { if (!ready) return; const flat = map.getPitch() > 5; map.easeTo({ pitch: flat ? 0 : 55, bearing: flat ? 0 : TURN }); tilt.textContent = flat ? '3D' : '2D'; };
     new ResizeObserver(() => { if (ready) map.resize(); }).observe(box);
-    return { active, refresh, center: () => { const c = map.getCenter(); return [c.lng, c.lat]; }, zoomBy: (d) => (d < 0 && map.getZoom() <= 5 ? close() : map.easeTo({ zoom: map.getZoom() + d })),
+    return { active, failed: () => failed, refresh, center: () => { const c = map.getCenter(); return [c.lng, c.lat]; }, zoomBy: (d) => (d < 0 && map.getZoom() <= 5 ? close() : map.easeTo({ zoom: map.getZoom() + d })),
       preload: () => load().catch(() => {}),
       open(lon, lat, z, smooth) { if (failed) return; if (ready) { box.classList.add('three'); return jump(lon, lat, z, smooth); }
         pending = [lon, lat, z]; if (!map && !M.building) { M.building = true; build(lon, lat, z).catch((e) => giveUp(e?.message)); } } };
