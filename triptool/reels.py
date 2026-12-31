@@ -120,8 +120,34 @@ def parse_reels(grid: Grid) -> tuple[list[ReelRow], dict[str, int]] | None:
                     out[-1].spots[-1].status = f"{APPROX}: pinned in its town"
         except (ValueError, AttributeError):
             pass
+    repair_brackets(out)
     merge_duplicates(out)
     return out, c
+
+
+def _balance(name: str) -> str:
+    """Close or drop a stray bracket: 'Komezuka (Aso' -> 'Komezuka (Aso)', 'Harajuku (Tokyo))' -> 'Harajuku (Tokyo)'."""
+    extra = name.count("(") - name.count(")")
+    if extra > 0:
+        return name + ")" * extra
+    while extra < 0 and name.endswith(")"):
+        name, extra = name[:-1], extra + 1
+    return name
+
+
+def repair_brackets(rows: list[ReelRow]) -> None:
+    """Undo an old bug that cut names at a comma inside brackets. The cut-off piece became a spot of its own
+    ('Otter cafe (Takeshita Street' + 'Harajuku (Tokyo))'): put it back and drop the made-up spot."""
+    for r in rows:
+        if r.place.count("(") > r.place.count(")"):
+            tail = next((s for s in r.spots if s.place.count(")") > s.place.count("(")), None)
+            if tail:
+                r.spots.remove(tail)
+                r.place += ", " + tail.place.replace(" (", ", ").rstrip(")")
+            r.place, r.changed = _balance(r.place), True
+        for s in r.spots:
+            if s.place != _balance(s.place):
+                s.place, r.changed = _balance(s.place), True
 
 
 def merge_duplicates(rows: list[ReelRow]) -> int:
@@ -182,7 +208,7 @@ def _claude(prompt: str, cwd: str | None = None) -> str:
 def extract_places(rows: list[ReelRow], batch: int = 5) -> int:
     """Fill .place/.country/.about with Claude Code from each new reel's caption and video frames.
     A Place you typed yourself is kept; Claude then only writes the 'About' line."""
-    todo = [r for r in rows if r.lat is None and (not r.place or not r.about) and (r.caption or r.media)]
+    todo = [r for r in rows if r.lat is None and not given_up(r) and (not r.place or not r.about) and (r.caption or r.media)]
     if not todo or not shutil.which("claude") or not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
         return 0
     n = 0
@@ -222,10 +248,23 @@ def extract_places(rows: list[ReelRow], batch: int = 5) -> int:
                         known.add(name.lower())
                 r.changed = True
                 n += 1
+            elif not r.place:
+                r.status, r.changed = f"{UNREAD}: type it in Place, e.g. 'Benitsuru (Asakusa, Tokyo)'", True
     return n
 
 
 # ---------- 0. watch the reel: a few frames + its cover ----------
+
+UNREAD = "Couldn't tell where this is"
+NOT_FOUND = "Couldn't find"
+
+
+def given_up(r: ReelRow) -> bool:
+    """Already tried, and nothing has changed since: wait for you to type (or correct) the Place."""
+    if not r.place:
+        return r.status.startswith(UNREAD)
+    return r.status.startswith(f"{NOT_FOUND} “{r.place}”")
+
 
 MEDIA_DIR = os.environ.get("REELS_MEDIA_DIR", "/tmp/reels-media")
 
@@ -278,13 +317,13 @@ def fetch_media(rows: list[ReelRow], session=None) -> int:
     os.makedirs(MEDIA_DIR, exist_ok=True)
     n = 0
     for idx, r in enumerate(rows):
-        if r.lat is not None or not r.link.startswith("http") or "/reel/sample" in r.link or r.link.endswith("/test"):
+        if r.lat is not None or given_up(r) or not r.link.startswith("http") or "/reel/sample" in r.link or r.link.endswith("/test"):
             continue
         prefix = os.path.join(MEDIA_DIR, f"reel{r.row}")
         try:
             import yt_dlp
             opts = {"outtmpl": prefix + ".%(ext)s", "format": "worst[ext=mp4]/worst", "quiet": True,
-                    "no_warnings": True, "max_filesize": 60_000_000, "socket_timeout": 30}
+                    "noprogress": True, "no_warnings": True, "max_filesize": 60_000_000, "socket_timeout": 30}
             with yt_dlp.YoutubeDL(opts) as ydl:
                 info = ydl.extract_info(r.link, download=True)
                 video = ydl.prepare_filename(info)
@@ -317,7 +356,7 @@ def fetch_media(rows: list[ReelRow], session=None) -> int:
 
 # ---------- 1b. one row per place ----------
 
-SPLIT = re.compile(r"\s*(?:[,;\n]|\s\+\s)\s*")
+SPLIT = re.compile(r"\s*(?:[,;\n]|\s\+\s)\s*(?![^()]*\))")     # not inside brackets: "Otter cafe (Harajuku, Tokyo)" is one place
 
 
 REGION_TYPES = {"state", "province", "region", "county", "prefecture", "country", "state_district", "archipelago"}
@@ -423,22 +462,26 @@ def geocode(rows: list[ReelRow], session=None) -> int:
     import requests
     s = session or requests.Session()
     n = 0
+    down = False      # a search failed (rather than found nothing), so try again tomorrow
 
     def nominatim(q):
+        nonlocal down
         try:
             res = s.get("https://nominatim.openstreetmap.org/search", params={"q": q, "format": "json", "limit": 1,
                         "accept-language": "en", "addressdetails": 1}, headers={"User-Agent": UA}, timeout=30).json()
         except Exception as e:
             print(f"  ! geocoding {q}: {e}")
-            res = None
+            res, down = None, True
         time.sleep(1.1)   # Nominatim asks for at most one request a second
         return (float(res[0]["lat"]), float(res[0]["lon"]), res[0].get("address", {}).get("country", "")) if res else None
 
     def photon(q):
+        nonlocal down
         try:
             f = s.get("https://photon.komoot.io/api/", params={"q": q, "limit": 1, "lang": "en"},
                       headers={"User-Agent": UA}, timeout=30).json().get("features") or []
         except Exception:
+            down = True
             return None
         if not f:
             return None
@@ -446,9 +489,9 @@ def geocode(rows: list[ReelRow], session=None) -> int:
         return lat, lon, f[0].get("properties", {}).get("country", "")
 
     for r in list(all_spots(rows)):
-        if not r.place or (r.lat is not None and r.lon is not None):
+        if not r.place or (r.lat is not None and r.lon is not None) or given_up(r):
             continue
-        hit = None
+        hit, down = None, False
         for q in geocode_queries(r.place, r.country):
             hit = nominatim(q)
             if hit:
@@ -471,7 +514,8 @@ def geocode(rows: list[ReelRow], session=None) -> int:
             r.changed = True
             n += 1
         else:
-            r.status = "Couldn't find this place — type a clearer name in Place, e.g. 'Benitsuru (Asakusa, Tokyo)'"
+            r.status = ("Map search was down: trying again tomorrow" if down else
+                        f"{NOT_FOUND} “{r.place}”: type a clearer name in Place, e.g. 'Benitsuru (Asakusa, Tokyo)'")
             r.changed = True
     return n
 
@@ -608,7 +652,17 @@ def idea_recs(rows: list[ReelRow], stops: list[Stop], places=None) -> list[Rec]:
             mins[pr.place.name] = pr.min_n
     who = lambda r: f"Rated {r.rating}/10 by {r.sender}" if r.rating else f"Sent by {r.sender or 'one of you'}"
     recs = []
+    # several spots from one reel that need the same change are one idea, not three
+    ideas: dict = {}
     for r in sorted([r for r in rows if r.colour in ("Yellow", "Red")], key=lambda r: -(r.rating or 0)):
+        near = lambda q: r.link and q.link == r.link and q.colour == r.colour and km(q.lat, q.lon, r.lat, r.lon) < 40
+        first = next((q for q, _ in ideas.values() if near(q)), None)
+        if first:
+            ideas[id(first)][1].append(r.place)
+        else:
+            ideas[id(r)] = (r, [])
+    for r, also in ideas.values():
+        n_before = len(recs)
         if r.between:
             a, b = r.between
             slack = lambda s: (nights.get(s.place.name) or 0) - (mins.get(s.place.name) or 1)
@@ -629,6 +683,8 @@ def idea_recs(rows: list[ReelRow], stops: list[Stop], places=None) -> list[Rec]:
             recs.append(Rec("Idea", f"{r.place} doesn't fit the current route",
                             f"{who(r)}. About {r.km:,.0f} km from the nearest stop ({r.anchor.place.name}). It would need "
                             f"its own legs — worth it if it beats one of your Maybe stops.", [r.place]))
+        if also and len(recs) > n_before:
+            recs[-1].detail += f" Same reel: {', '.join(also)}."
     return recs
 
 

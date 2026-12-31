@@ -120,3 +120,66 @@ def test_unfound_spot_is_pinned_in_its_town():
     r = ReelRow(3, "", "Elliot", "x", "", 10, "Benitsuru (Asakusa, Tokyo)", "Japan", None, None, "")
     assert geocode([r], Session()) == 1
     assert round(r.lat, 2) == 35.71 and r.status.startswith("Approximate") and "Asakusa" in r.status
+
+
+def test_commas_inside_brackets_stay_with_the_place():
+    from triptool.reels import split_places
+    rows, _ = parse_reels(REELS[:3] + [["Nov 8", "Cat", "https://instagram.com/reel/o", "", "9",
+                                        "Otter cafe (Takeshita Street, Harajuku, Tokyo), Meiji Shrine"]])
+    split_places(rows)
+    assert rows[0].place == "Otter cafe (Takeshita Street, Harajuku, Tokyo)"
+    assert [s.place for s in rows[0].spots] == ["Meiji Shrine"]
+
+
+def test_names_cut_by_the_old_bracket_bug_are_repaired():
+    import json
+    head = REELS[2] + ["Other spots", "Spots data"]
+    row = lambda place, spots: ["Nov 8", "Cat", f"https://instagram.com/reel/{place[:3]}", "", "9", place, "Japan",
+                                "35.67", "139.70", "", "Green", "", "", "", "", json.dumps(spots)]
+    rows, _ = parse_reels(REELS[:2] + [head, row("Otter cafe (Takeshita Street", [{"place": "Harajuku (Tokyo))"}]),
+                                       row("Komezuka (Aso", [{"place": "Aso (Kumamoto)"}])])
+    assert rows[0].place == "Otter cafe (Takeshita Street, Harajuku, Tokyo)" and rows[0].spots == []
+    assert rows[1].place == "Komezuka (Aso)" and [s.place for s in rows[1].spots] == ["Aso (Kumamoto)"]
+
+
+def test_reels_that_cant_be_placed_are_not_retried_every_night():
+    from triptool.reels import geocode, given_up
+
+    class Web:
+        def __init__(self, fail): self.fail, self.calls = fail, 0
+
+        def get(self, *a, **k):
+            self.calls += 1
+            if self.fail:
+                raise OSError("offline")
+            return type("R", (), {"json": lambda s: {} if "photon" in a[0] else []})()
+
+    import triptool.reels as R
+    R.time.sleep, keep = (lambda s: None), R.time.sleep
+    try:
+        rows, _ = parse_reels(REELS[:3] + [["Nov 8", "Cat", "https://instagram.com/reel/z", "", "9", "Nowhereville", "Japan"]])
+        geocode(rows, Web(fail=True))
+        assert not given_up(rows[0])                 # the search was down: worth another go
+        geocode(rows, Web(fail=False))
+        assert given_up(rows[0])
+        web = Web(fail=False)
+        geocode(rows, web)
+        assert web.calls == 0
+        rows[0].place = "Nowhereville (Tokyo)"       # you corrected it
+        assert not given_up(rows[0])
+    finally:
+        R.time.sleep = keep
+
+
+def test_spots_from_one_reel_make_one_idea():
+    from triptool.reels import _spot
+    places, _ = parse_places(PLACES, 2027)
+    legs, _ = parse_legs(LEGS, 2027)
+    plan = build_from_tables(places, legs, dt.date(2027, 6, 6), dt.date(2027, 6, 24))
+    rows, _ = parse_reels(REELS[:4] + [REELS[6]])
+    r = next(r for r in rows if r.place == "Chiang Mai")
+    r.spots.append(_spot(r, "Doi Suthep", lat=18.80, lon=98.92))
+    for x in [r, *r.spots]:
+        classify(x, plan.stops)
+    recs = [x for x in idea_recs([r], plan.stops, places)]
+    assert len(recs) == 1 and "Same reel: Doi Suthep." in recs[0].detail

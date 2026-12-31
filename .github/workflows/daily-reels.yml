@@ -2,23 +2,28 @@ name: Daily reels
 
 on:
   schedule:
-    - cron: "0 5 * * *"   # midnight Toronto (1am in summer time); GitHub may start it a few minutes late
+    - cron: "23 5 * * *"  # just after midnight Toronto (1am in summer). GitHub often starts it hours late
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  actions: write            # to start "Publish route map" when there's something new
+
+concurrency:
+  group: trip-data          # never run alongside the weekly report: both write the sheet and plan.json
 
 jobs:
   reels:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+          cache: pip
       - run: pip install -r requirements.txt
       - name: Install ffmpeg (takes frames from each reel)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Install Claude Code (reads each reel's caption)
         run: npm i -g @anthropic-ai/claude-code
       - name: Place new reels on the trip
@@ -27,10 +32,7 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: python -m triptool reels
-      - name: Save map data
-        run: |
-          git config user.name "trip-bot"
-          git config user.email "trip-bot@users.noreply.github.com"
-          git add reports/plan.json
-          git commit -m "Reels $(date +%F)" || echo "no changes"
-          git push
+      - name: Save map data (only if it changed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/save.sh "Reels" reports/plan.json
