@@ -20,7 +20,7 @@ p { margin:0; }
 .muted { color:var(--muted); }
 
 /* ---- map ---- */
-.map { position:relative; overflow:hidden; min-width:0; }
+.map { position:relative; overflow:hidden; min-width:0; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
 .globe { position:absolute; inset:0; touch-action:none; }
 .globe canvas { position:absolute; inset:0; display:block; }
 .globe canvas:first-child { cursor:grab; } .globe .dragging { cursor:grabbing !important; } .globe .over { cursor:pointer !important; }
@@ -141,9 +141,9 @@ footer { padding:12px 24px 24px; font-size:13px; color:var(--muted); }
 
 @media (max-width:860px) {
   body { display:block; height:auto; overflow:visible; }
-  .map { position:sticky; top:0; z-index:10; height:52dvh; min-height:320px; background:var(--bg); }
+  .map { position:sticky; top:0; z-index:10; height:52svh; min-height:320px; background:var(--bg); }
   .panel { overflow:visible; min-height:60dvh; position:relative; }
-  .tabs { top:max(52dvh,320px); z-index:9; padding-inline:18px; } .tabs button { padding-top:14px; }
+  .tabs { top:max(52svh,320px); z-index:9; padding-inline:18px; } .tabs button { padding-top:14px; }
   #view { padding-inline:18px; }
   .title { left:18px; top:14px; } .title h1 { font-size:30px; } .title p { margin-top:4px; font-size:14px; }
   .tools { right:12px; top:auto; bottom:12px; } #zin, #zout { display:none; }

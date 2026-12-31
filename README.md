@@ -104,7 +104,7 @@ sheet (`instagram/Code.gs`) adds each reel to the **Reels** tab. Every night at 
 
 On the shared map, the **Reels** tab shows every reel as a photo, best rated first; filter by day trip / needs a night / off the
 route, and click one to fly to its spot. Crowded reels become a count bubble. City level is a **3D street map** (MapLibre +
-OpenFreeMap; right-drag or two fingers to rotate, **2D/3D** to flatten), with a flat street map as the fallback.
+OpenFreeMap; right-drag to rotate on a computer, **2D/3D** to flatten), with a flat street map as the fallback.
 The claude.ai dashboard stays at globe level. Setup: [instagram/SETUP.md](instagram/SETUP.md).
 Change the day-trip limit with `reels: daytrip_hours` in `trip.yaml`.
 

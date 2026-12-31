@@ -5,6 +5,7 @@ import { GLOBE_MAX, bubble, cluster, labeller, nudge, reelDot } from './globe.js
 
 const $ = (id) => document.getElementById(id);
 const LIB = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl', STYLE = 'https://tiles.openfreemap.org/styles/dark';
+const touch = matchMedia('(pointer: coarse)').matches, TURN = touch ? 0 : -15;     // north up on phones
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const Clouds = (() => {
@@ -116,7 +117,9 @@ export function createCity(D, S, act, globe) {
       const vec = Object.keys(style.sources).find((k) => style.sources[k].type === 'vector'), firstLabel = style.layers.find((l) => l.type === 'symbol')?.id;
       const holder = document.createElement('div'); holder.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;'; el.append(holder);   // MapLibre makes its container position:relative
       let tileOk = false, errs = 0;
-      map = new maplibregl.Map({ container: holder, style, center: [lon, lat], zoom: z, pitch: 55, bearing: -15, maxPitch: 70, minZoom: 3, attributionControl: { compact: true } });
+      map = new maplibregl.Map({ container: holder, style, center: [lon, lat], zoom: z, pitch: 55, bearing: TURN, maxPitch: 70, minZoom: 3, attributionControl: { compact: true },
+        ...(touch ? { dragPan: { deceleration: 5000, maxSpeed: 700 } } : {}) });       // a short glide on phones, not a long slide
+      if (touch) map.touchZoomRotate?.disableRotation();                                  // a pinch only zooms: no accidental twisting
       map.on('data', (e) => { if (e.dataType === 'source' && e.tile) tileOk = true; });
       map.on('error', (e) => { if (!tileOk && ++errs >= 3) giveUp(e?.error?.message); });
       map.on('webglcontextlost', () => giveUp('graphics context lost'));
@@ -157,7 +160,7 @@ export function createCity(D, S, act, globe) {
     const tally = () => { if (active()) { const b = map.getBounds(); count(act.reels().filter((r) => b.contains([r.lon, r.lat])).length); } };
     const jump = (lon, lat, z, smooth) => { map.resize(); const to = { center: [lon, lat], zoom: z }; smooth && !reduceMotion ? map.flyTo({ ...to, duration: 1400 }) : map.jumpTo(to); };
     const refresh = () => { if (ready) { map.getSource('reels').setData(reelsFC()); tally(); } };
-    tilt.onclick = () => { if (!ready) return; const flat = map.getPitch() > 5; map.easeTo({ pitch: flat ? 0 : 55, bearing: flat ? 0 : -15 }); tilt.textContent = flat ? '3D' : '2D'; };
+    tilt.onclick = () => { if (!ready) return; const flat = map.getPitch() > 5; map.easeTo({ pitch: flat ? 0 : 55, bearing: flat ? 0 : TURN }); tilt.textContent = flat ? '3D' : '2D'; };
     new ResizeObserver(() => { if (ready) map.resize(); }).observe(box);
     return { active, refresh, center: () => { const c = map.getCenter(); return [c.lng, c.lat]; }, zoomBy: (d) => (d < 0 && map.getZoom() <= 5 ? close() : map.easeTo({ zoom: map.getZoom() + d })),
       preload: () => load().catch(() => {}),

@@ -202,18 +202,46 @@ export function createGlobe(D, S, act) {
   }
 
   // ---- moving around ----
-  let last = d3.zoomIdentity, flight = 0;
-  const zoom = d3.zoom().scaleExtent([0.8, GLOBE_MAX]).filter((e) => !e.button)
-    .on('start', (e) => { base.classList.add('dragging'); if (e.sourceEvent) { flight++; stop(); } })
-    .on('zoom', (e) => {
-      const se = e.sourceEvent;
-      if (se && /move/.test(se.type)) { const f = 0.24 / G.k; G.rot = [G.rot[0] + (e.transform.x - last.x) * f, Math.max(-85, Math.min(85, G.rot[1] - (e.transform.y - last.y) * f)), 0]; }
-      G.k = e.transform.k; last = e.transform; redraw();
-      if (se && G.k >= GLOBE_MAX * 0.98) act.city(-G.rot[0], -G.rot[1], 8, '');
-    })
-    .on('end', () => base.classList.remove('dragging'));
+  let flight = 0;
+  const clampK = (k) => Math.max(0.8, Math.min(GLOBE_MAX, k));
+  const dive = () => { if (G.k >= GLOBE_MAX * 0.98) act.city(-G.rot[0], -G.rot[1], 8, ''); };
+
+  // Fingers and mouse: whatever you grab stays under your finger, and it stops where you let go.
+  // Pinching zooms around the point between your fingers instead of sliding the globe sideways.
+  const downs = new Map(); let grip = null, moved = 0, touch = false;
+  const gripNow = () => { const p = [...downs.values()], n = p.length; if (!n) return null;
+    return { n, x: d3.mean(p, (q) => q[0]), y: d3.mean(p, (q) => q[1]), d: n > 1 ? Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) : 0 }; };
+  function drag(from, to) {
+    const k0 = G.k; if (from.d > 0 && to.d > 0) G.k = clampK(k0 * to.d / from.d);
+    const z = G.k / k0, R = Math.min(G.w, G.h) * 0.44 * G.k;
+    const dx = to.x - G.cx - (from.x - G.cx) * z, dy = to.y - G.cy - (from.y - G.cy) * z;     // how far the grabbed spot is from the fingers
+    const lat = Math.max(-85, Math.min(85, G.rot[1] - dy / R / RAD));
+    G.rot = [G.rot[0] + dx / R / RAD / Math.max(0.35, Math.cos(lat * RAD)), lat, 0];
+  }
+  base.addEventListener('pointerdown', (e) => {
+    if (e.button || G.cover) return;
+    if (!downs.size) moved = 0;
+    touch = e.pointerType !== 'mouse'; downs.set(e.pointerId, local(e)); base.setPointerCapture(e.pointerId);
+    flight++; stop(); tip.hidden = true; base.classList.add('dragging'); grip = gripNow();
+  });
+  base.addEventListener('pointermove', (e) => {
+    if (!downs.has(e.pointerId) || G.cover) return;
+    downs.set(e.pointerId, local(e)); const now = gripNow();
+    moved += Math.hypot(now.x - grip.x, now.y - grip.y) + Math.abs(now.d - grip.d);
+    if (moved < (touch ? 8 : 4)) { grip = now; return; }              // a tap that wobbles is still a tap
+    drag(grip, now); grip = now; redraw(); if (now.n > 1) dive();
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) base.addEventListener(type, (e) => {
+    if (!downs.delete(e.pointerId)) return;
+    grip = gripNow();                                                 // lifting one of two fingers must not make the globe jump
+    if (!downs.size) { base.classList.remove('dragging'); sync(); }
+  });
+
+  const zoom = d3.zoom().scaleExtent([0.8, GLOBE_MAX]).filter((e) => e.type === 'wheel')
+    .on('start', (e) => { if (e.sourceEvent) { flight++; stop(); } })
+    .on('zoom', (e) => { G.k = e.transform.k; redraw(); if (e.sourceEvent) dive(); });
   const sel = d3.select(base).call(zoom).on('dblclick.zoom', null);
-  const sync = () => { const t = d3.zoomTransform(base); base.__zoom = d3.zoomIdentity.translate(t.x, t.y).scale(Math.max(0.8, Math.min(GLOBE_MAX, G.k))); last = base.__zoom; };
+  const sync = () => { base.__zoom = d3.zoomIdentity.scale(clampK(G.k)); };
   function flyTo(lon, lat, k = G.k, ms = 900) {
     const id = ++flight, from = G.rot.slice(), k0 = G.k, turnBy = ((-lon - from[0] + 540) % 360 + 360) % 360 - 180, to = [from[0] + turnBy, -lat, 0];
     if (reduceMotion || !ms) { G.rot = to; G.k = k; sync(); redraw(); return; }
@@ -229,11 +257,11 @@ export function createGlobe(D, S, act) {
   const by = (f) => { flight++; stop(); sel.transition().duration(reduceMotion ? 0 : 220).call(zoom.scaleBy, f); };
 
   // ---- pointing ----
-  function at(mx, my) {
-    const near = (list, d0) => list.map((q) => ({ q, d: Math.hypot(q.x - mx, q.y - my) })).filter((q) => q.d < (q.q.r || d0)).sort((a, b) => a.d - b.d)[0]?.q;
+  function at(mx, my, slack = 0) {
+    const near = (list, d0) => list.map((q) => ({ q, d: Math.hypot(q.x - mx, q.y - my) })).filter((q) => q.d < (q.q.r || d0) + slack).sort((a, b) => a.d - b.d)[0]?.q;
     const r = near(G.hits, 12); if (r) return r;
     const p = near(D.pins.map((q) => ({ pin: q, ...screen(q.lon, q.lat) })).filter((q) => q.z > 0), 14); if (p) return p;
-    let best = null, bd = 12;
+    let best = null, bd = 12 + slack;
     for (const L of lines) if (altOn(L.row)) for (let i = 1; i < L.scr.length; i++) {
       const a = L.scr[i - 1], b = L.scr[i]; if (!a.vis || !b.vis) continue;
       const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((mx - a.x) * dx + (my - a.y) * dy) / (dx * dx + dy * dy || 1))), d = Math.hypot(a.x + t * dx - mx, a.y + t * dy - my);
@@ -254,7 +282,7 @@ export function createGlobe(D, S, act) {
   });
   base.addEventListener('pointerleave', () => { tip.hidden = true; hover(null); });
   base.addEventListener('click', (e) => {
-    const hit = at(...local(e)); if (!hit) return; tip.hidden = true;
+    if (moved >= (touch ? 8 : 4)) return; const hit = at(...local(e), touch ? 10 : 0); if (!hit) return; tip.hidden = true;
     if (hit.group) { const c = d3.geoCentroid({ type: 'MultiPoint', coordinates: hit.group.items.map((q) => [q.R.lon, q.R.lat]) }); act.city(c[0], c[1], 11, ''); }
     else if (hit.reel) act.reel(hit.reel);
     else if (hit.leg) act.leg(hit.leg.kind === 'alt' ? hit.leg.for_leg : hit.leg.id, true);
@@ -271,5 +299,5 @@ export function createGlobe(D, S, act) {
   document.fonts?.load(`600 14px ${FONT}`).then(redraw);
 
   return { redraw, flyTo, fit, stop, wake, frameLeg: (l) => frame([[l.a[1], l.a[0]], [l.b[1], l.b[0]]]), k: () => G.k,
-           cover: (on) => { G.cover = on; if (on) { stop(); fx.clearRect(0, 0, G.w, G.h); } else { redraw(); wake(); } } };
+           cover: (on) => { G.cover = on; downs.clear(); grip = null; base.classList.remove('dragging'); if (on) { stop(); fx.clearRect(0, 0, G.w, G.h); } else { redraw(); wake(); } } };
 }
